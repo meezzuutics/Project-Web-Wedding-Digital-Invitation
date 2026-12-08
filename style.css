@@ -1,0 +1,70 @@
+html,
+body {
+  background-color: #EFECE9;
+  color: #2B2826;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.wood-texture {
+  background-color: #B4ACA5;
+  background-image:
+    radial-gradient(ellipse at top, rgba(255, 255, 255, 0.22), rgba(43, 40, 38, 0.28)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(62, 57, 53, 0.04) 0px,
+      rgba(62, 57, 53, 0.04) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(255, 255, 255, 0.05) 9px,
+      rgba(255, 255, 255, 0.05) 14px
+    );
+}
+
+.wood-section-soft {
+  background-color: #E5E0DC;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(62, 57, 53, 0.025) 0px,
+    rgba(62, 57, 53, 0.025) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+}
+
+.glass-rustic {
+  background: rgba(252, 250, 248, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(74, 68, 63, 0.18);
+}
+
+.timeline-line {
+  position: relative;
+}
+
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: rgba(74, 68, 63, 0.28);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 8s linear infinite;
+}
+
+#videoPreview {
+  transform: scaleX(-1);
+}

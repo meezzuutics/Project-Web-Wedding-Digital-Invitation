@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Wedding of Syifa &amp; Yudi — 27.12.26</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            taupe: {
+              100: '#EFECE9',
+              200: '#DDD7D1',
+              400: '#A69E96',
+              600: '#6E665F',
+              800: '#3E3935',
+              900: '#262320',
+            },
+            paper: '#FAF8F6'
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans antialiased selection:bg-taupe-200 selection:text-taupe-900">
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="./musik-nikah.mp3" type="audio/mpeg">
+    <source src="musik-nikah.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicToggle" onclick="toggleMusic()" aria-label="Putar atau jeda musik" class="hidden fixed bottom-24 right-4 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-taupe-800/95 text-paper shadow-lg flex items-center justify-center active:scale-95 hover:bg-taupe-900 transition">
+    <i id="musicIcon" data-lucide="disc-3" class="w-5 h-5 sm:w-6 sm:h-6 animate-spin-slow"></i>
+  </button>
+
+  <!-- Floating Bottom Hotbar -->
+  <nav id="bottomNav" aria-label="Navigasi Undangan" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md px-2">
+    <div class="bg-paper/95 backdrop-blur-md border border-taupe-800/15 rounded-2xl shadow-xl px-2 py-2 grid grid-cols-5 gap-1">
+      <a href="#home" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-taupe-800 hover:bg-taupe-200/70 active:scale-95 transition">
+        <i data-lucide="home" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[10px] font-medium">Home</span>
+      </a>
+      <a href="#mempelai" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-taupe-800 hover:bg-taupe-200/70 active:scale-95 transition">
+        <i data-lucide="heart" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[10px] font-medium">Mempelai</span>
+      </a>
+      <a href="#acara" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-taupe-800 hover:bg-taupe-200/70 active:scale-95 transition">
+        <i data-lucide="calendar-heart" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[10px] font-medium">Acara</span>
+      </a>
+      <a href="#photobooth" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-taupe-800 hover:bg-taupe-200/70 active:scale-95 transition">
+        <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[10px] font-medium">Foto</span>
+      </a>
+      <a href="#ucapan" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-taupe-800 hover:bg-taupe-200/70 active:scale-95 transition">
+        <i data-lucide="mail" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[10px] font-medium">Ucapan</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Cover Pembuka (Responsif HP & PC) -->
+  <section id="coverModal" style="background-image: url('./cover-utama.jpg');" class="fixed inset-0 z-50 flex items-center justify-center bg-[length:145%_auto] sm:bg-[length:115%_auto] md:bg-cover bg-top md:bg-center bg-no-repeat wood-texture text-taupe-900 transition-all duration-700 ease-in-out px-5 py-8 overflow-y-auto">
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-paper/25 via-paper/75 to-paper/95 md:from-paper/35 md:via-paper/70 md:to-paper/85"></div>
+
+    <div class="pointer-events-none absolute top-0 left-0 w-36 sm:w-56 opacity-25">
+      <svg viewBox="0 0 200 200" fill="none" stroke="#262320" stroke-width="1.5">
+        <path d="M10 10 C60 20, 90 60, 80 120 C40 100, 15 60, 10 10 Z"/>
+        <path d="M25 5 C90 5, 140 35, 155 95 C105 90, 55 55, 25 5 Z"/>
+        <circle cx="55" cy="55" r="22"/>
+        <circle cx="55" cy="55" r="8"/>
+        <circle cx="105" cy="35" r="14"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 text-center w-full max-w-md mx-auto my-auto pt-28 sm:pt-32 md:pt-0">
+      <p class="font-serif font-bold tracking-[0.22em] text-xs sm:text-sm text-taupe-900 mb-1.5">27 . 12 . 26</p>
+      <p class="uppercase tracking-[0.28em] text-[11px] font-semibold text-taupe-800 mb-5 sm:mb-6">The Wedding Of</p>
+
+      <h1 class="font-script text-6xl sm:text-7xl text-taupe-900 pt-2 mb-3 leading-none drop-shadow-sm">
+        Syifa &amp; Yudi
+      </h1>
+      <p class="text-xs sm:text-sm font-medium text-taupe-800 mb-5 sm:mb-6">Minggu, 27 Desember 2026</p>
+
+      <div class="bg-paper/92 backdrop-blur-md border border-taupe-800/20 rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6 shadow-md">
+        <p class="font-serif italic text-xs text-taupe-600 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h2 id="guestName" class="font-serif text-xl sm:text-2xl font-bold text-taupe-900 break-words">Tamu Undangan</h2>
+      </div>
+
+      <button onclick="openInvitation()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-taupe-900 text-paper px-8 py-3.5 rounded-full font-semibold text-sm shadow-xl active:scale-95 hover:bg-taupe-800 transition">
+        <i data-lucide="mail-open" class="w-4 h-4"></i>
+        Buka Undangan
+      </button>
+    </div>
+  </section>
+
+  <main id="mainContent" class="hidden w-full">
+
+    <header id="home" class="min-h-[90vh] flex flex-col items-center justify-center text-center px-5 py-16 wood-texture">
+      <div data-aos="fade-up" data-aos-duration="800" class="w-full max-w-xl mx-auto">
+        <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-taupe-800 mb-7">Save The Date • 27 . 12 . 26</p>
+        <h1 class="font-script text-6xl sm:text-7xl text-taupe-900 pt-2 mb-7 leading-none">
+          Syifa &amp; Yudi
+        </h1>
+
+        <div class="glass-rustic rounded-2xl p-5 mb-8 shadow-sm">
+          <p dir="rtl" lang="ar" class="font-serif text-xl sm:text-2xl text-taupe-900 leading-[2.1] mb-3">
+            وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَءَايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+          </p>
+          <p class="font-serif italic text-xs sm:text-sm text-taupe-800 leading-relaxed mb-2">
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."
+          </p>
+          <p class="font-serif font-bold text-xs text-taupe-800">( Q.S. Ar-Ruum (30) : 21 )</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto mb-8">
+          <div class="glass-rustic rounded-2xl py-3 px-2 shadow-sm">
+            <span id="days" class="block font-serif text-2xl sm:text-3xl font-bold text-taupe-900">00</span>
+            <span class="text-[11px] text-taupe-600">Hari</span>
+          </div>
+          <div class="glass-rustic rounded-2xl py-3 px-2 shadow-sm">
+            <span id="hours" class="block font-serif text-2xl sm:text-3xl font-bold text-taupe-900">00</span>
+            <span class="text-[11px] text-taupe-600">Jam</span>
+          </div>
+          <div class="glass-rustic rounded-2xl py-3 px-2 shadow-sm">
+            <span id="minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-taupe-900">00</span>
+            <span class="text-[11px] text-taupe-600">Menit</span>
+          </div>
+          <div class="glass-rustic rounded-2xl py-3 px-2 shadow-sm">
+            <span id="seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-taupe-900">00</span>
+            <span class="text-[11px] text-taupe-600">Detik</span>
+          </div>
+        </div>
+
+        <a href="#mempelai" class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-taupe-900">
+          Geser ke bawah <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+        </a>
+      </div>
+    </header>
+
+    <section id="mempelai" class="py-14 px-5 max-w-4xl mx-auto text-center">
+      <div data-aos="fade-up">
+        <p class="uppercase tracking-[0.2em] text-[11px] text-taupe-600 mb-1.5">Assalamu'alaikum Wr. Wb.</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-taupe-900 mb-3">Mempelai Berbahagia</h2>
+        <p class="text-xs sm:text-sm text-taupe-600 max-w-md mx-auto mb-10">
+          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-11 gap-8 md:gap-4 items-center">
+        <div data-aos="fade-up" class="md:col-span-5 flex flex-col items-center">
+          <div class="w-48 sm:w-56 aspect-[3/4] rounded-t-full overflow-hidden border-2 border-taupe-800/20 bg-paper shadow-md mb-5">
+            <img src="./Syifa.jpg" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80'" alt="Syifa Nurwaladiyah" class="w-full h-full object-cover object-top">
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-taupe-900 mb-1">Syifa Nurwaladiyah</h3>
+          <p class="font-serif italic text-xs sm:text-sm text-taupe-600 mb-1">Putri Pertama dari</p>
+          <p class="text-xs sm:text-sm font-medium text-taupe-800">
+            Bapak Suharman &amp; Ibu Enyin Nurhayati
+          </p>
+        </div>
+
+        <div data-aos="zoom-in" class="md:col-span-1 flex items-center justify-center py-1">
+          <span class="font-script text-4xl sm:text-5xl text-taupe-800">&amp;</span>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="100" class="md:col-span-5 flex flex-col items-center">
+          <div class="w-48 sm:w-56 aspect-[3/4] rounded-t-full overflow-hidden border-2 border-taupe-800/20 bg-paper shadow-md mb-5">
+            <img src="./YUDI.jpg" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80'" alt="Yudi Apriatna" class="w-full h-full object-cover object-top">
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-taupe-900 mb-1">Yudi Apriatna</h3>
+          <p class="font-serif italic text-xs sm:text-sm text-taupe-600 mb-1">Putra Ke-3 dari</p>
+          <p class="text-xs sm:text-sm font-medium text-taupe-800">
+            Bapak Karno (Alm.) &amp; Ibu Atikah
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="love-story" class="py-14 px-5 wood-section-soft">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8" data-aos="fade-up">
+          <p class="uppercase tracking-[0.2em] text-[11px] text-taupe-600 mb-1.5">Kisah Kami</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-taupe-900">Love Story</h2>
+        </div>
+
+        <div class="timeline-line space-y-5">
+          <div data-aos="fade-up" class="relative pl-10">
+            <span class="absolute left-[9px] top-5 w-3.5 h-3.5 rounded-full bg-taupe-800 ring-4 ring-paper"></span>
+            <div class="glass-rustic rounded-2xl p-5 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-taupe-600">Awal Pertemuan</span>
+              <h3 class="font-serif text-xl font-bold text-taupe-900 mt-0.5 mb-1.5">Pertemuan Pertama</h3>
+              <p class="text-xs sm:text-sm text-taupe-600 leading-relaxed">
+                Awal kisah perkenalan Syifa &amp; Yudi yang tumbuh menjadi rasa saling mengerti dan menghormati.
+              </p>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="100" class="relative pl-10">
+            <span class="absolute left-[9px] top-5 w-3.5 h-3.5 rounded-full bg-taupe-800 ring-4 ring-paper"></span>
+            <div class="glass-rustic rounded-2xl p-5 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-taupe-600">Restu Keluarga</span>
+              <h3 class="font-serif text-xl font-bold text-taupe-900 mt-0.5 mb-1.5">Lamaran</h3>
+              <p class="text-xs sm:text-sm text-taupe-600 leading-relaxed">
+                Memantapkan langkah dan menyatukan doa restu keluarga besar masing-masing pihak.
+              </p>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="200" class="relative pl-10">
+            <span class="absolute left-[9px] top-5 w-3.5 h-3.5 rounded-full bg-taupe-900 ring-4 ring-paper"></span>
+            <div class="glass-rustic rounded-2xl p-5 shadow-sm">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-taupe-600">27 Desember 2026</span>
+              <h3 class="font-serif text-xl font-bold text-taupe-900 mt-0.5 mb-1.5">Akad &amp; Resepsi</h3>
+              <p class="text-xs sm:text-sm text-taupe-600 leading-relaxed">
+                Mengikat janji suci di Sukaraja, Kabupaten Sukabumi, menuju rumah tangga yang sakinah, mawaddah, warahmah.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="acara" class="py-14 px-5 max-w-2xl mx-auto text-center">
+      <div data-aos="fade-up">
+        <p class="uppercase tracking-[0.22em] text-[11px] text-taupe-600 mb-1.5">Minggu, 27 Desember 2026</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-taupe-900 mb-2">Location</h2>
+        <p class="text-xs text-taupe-600 mb-8">Akad Nikah Pukul 08:00 WIB • Resepsi Pukul 10:00 WIB</p>
+      </div>
+
+      <div data-aos="fade-up" class="grid grid-cols-1 sm:grid-cols-12 rounded-2xl overflow-hidden border border-taupe-800/20 shadow-md bg-paper text-center mb-8">
+        <div class="sm:col-span-5 wood-section-soft p-6 sm:p-7 flex flex-col items-center justify-center border-b sm:border-b-0 sm:border-r border-taupe-800/15">
+          <i data-lucide="map-pin" class="w-5 h-5 text-taupe-900 mb-2"></i>
+          <p class="uppercase tracking-[0.2em] text-[10px] font-semibold text-taupe-600 mb-1">
+            Kp. Cibeureum Legok
+          </p>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-taupe-900 leading-snug">
+            Jln. Goalpara
+          </h3>
+        </div>
+
+        <div class="sm:col-span-7 bg-paper p-6 sm:p-7 flex flex-col items-center justify-center">
+          <p class="uppercase tracking-[0.22em] text-[10px] font-semibold text-taupe-600 mb-3">
+            Wedding Venue
+          </p>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-taupe-900 leading-snug mb-2">
+            Kediaman Keluarga<br>Syifa &amp; Yudi
+          </p>
+          <div class="text-xs text-taupe-800 leading-relaxed space-y-0.5 mb-6">
+            <p>Jln. Goalpara, Kp. Cibeureum Legok RT01 RW05</p>
+            <p>Desa Sukaraja, Kec. Sukaraja</p>
+            <p>Kabupaten Sukabumi, Jawa Barat</p>
+          </div>
+          <a id="bukaRuteBtn" href="https://maps.google.com/?q=Goalpara+Sukaraja+Sukabumi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-taupe-800/60 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-taupe-900 active:scale-95 hover:bg-taupe-900 hover:text-paper transition">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Buka Rute
+          </a>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" class="glass-rustic rounded-3xl p-6 shadow-sm text-center">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-taupe-900 tracking-wide mb-3">TURUT MENGUNDANG :</h3>
+        <ul class="text-xs sm:text-sm text-taupe-800 space-y-1.5 leading-relaxed">
+          <li>- Keluarga Besar Ponpes Assalafiyah Nurul Falah</li>
+          <li>- Keluarga Besar Ponpes Assalafiyah Al-Hasbi</li>
+          <li>- Keluarga Besar Ponpes Assalafiyah Al-Hidayah</li>
+          <li>- Keluarga Besar Ponpes Assalafiyah Cipriangan</li>
+          <li>- Keluarga Besar Bani Mahmud</li>
+          <li>- Keluarga Besar Minang</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="photobooth" class="py-14 px-5 wood-section-soft">
+      <div class="max-w-md mx-auto text-center">
+        <div data-aos="fade-up">
+          <span class="inline-block bg-taupe-200 text-taupe-900 text-[11px] font-semibold px-3 py-1 rounded-full mb-2">Fitur Interaktif</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-taupe-900 mb-2">Virtual Photobooth</h2>
+          <p class="text-xs sm:text-sm text-taupe-600 mb-6">
+            Jepret momenmu pakai kamera HP dengan bingkai Syifa &amp; Yudi • 27.12.26.
+          </p>
+        </div>
+
+        <div data-aos="fade-up" class="glass-rustic rounded-3xl p-4 sm:p-6 shadow-md">
+          <div class="relative w-full aspect-[3/4] bg-taupe-900 rounded-2xl overflow-hidden mb-4 flex items-center justify-center border-2 border-taupe-200">
+            <div id="cameraPlaceholder" class="text-paper/80 px-5 text-center">
+              <i data-lucide="camera" class="w-10 h-10 mx-auto mb-2.5 opacity-80"></i>
+              <p class="text-xs">Ketuk "Nyalakan Kamera" untuk mulai foto</p>
+            </div>
+
+            <video id="videoPreview" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+
+            <div id="liveFrameOverlay" class="hidden pointer-events-none absolute inset-0 border-[12px] border-paper flex flex-col justify-between p-3">
+              <div class="text-center bg-paper/90 py-1 px-3 rounded-full mx-auto shadow-sm">
+                <p class="text-[9px] tracking-[0.18em] uppercase text-taupe-800">The Wedding Of</p>
+              </div>
+              <div class="text-center bg-paper/95 py-2 px-3 rounded-xl shadow-sm">
+                <p class="font-script text-2xl text-taupe-900 leading-none">Syifa &amp; Yudi</p>
+                <p class="text-[10px] font-semibold text-taupe-600 mt-1">27 . 12 . 26 • Sukaraja</p>
+              </div>
+            </div>
+
+            <canvas id="photoCanvas" class="hidden w-full h-full object-cover"></canvas>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 justify-center">
+            <button id="btnStartCam" onclick="startCamera()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-taupe-800 text-paper px-5 py-3 rounded-full text-xs font-medium active:scale-95 hover:bg-taupe-900 transition">
+              <i data-lucide="video" class="w-4 h-4"></i> Nyalakan Kamera
+            </button>
+
+            <button id="btnSnap" onclick="takePhoto()" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-taupe-900 text-paper px-6 py-3 rounded-full text-xs font-semibold shadow-md active:scale-95 transition">
+              <i data-lucide="aperture" class="w-4 h-4"></i> Ambil Foto
+            </button>
+
+            <button id="btnRetake" onclick="retakePhoto()" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-taupe-200 text-taupe-900 px-5 py-3 rounded-full text-xs font-medium active:scale-95 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Foto Ulang
+            </button>
+
+            <a id="btnDownload" download="Photobooth-Syifa-Yudi.png" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-taupe-900 text-paper px-5 py-3 rounded-full text-xs font-medium active:scale-95 transition cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4"></i> Simpan Foto
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 px-5 max-w-md mx-auto text-center">
+      <div data-aos="fade-up">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-taupe-900 mb-2">Amplop &amp; Kado</h2>
+        <p class="text-xs sm:text-sm text-taupe-600 mb-6">
+          Doa restu Anda sangat berarti bagi kami. Jika ingin mengirimkan tanda kasih, dapat melalui rekening atau pengiriman kado berikut:
+        </p>
+
+        <div class="glass-rustic rounded-3xl p-6 shadow-sm mb-5">
+          <p class="text-[11px] uppercase tracking-widest text-taupe-600 mb-1">Transfer Bank</p>
+          <p class="font-serif text-2xl font-bold text-taupe-900 mb-0.5">0383088027 / BCA</p>
+          <p class="text-xs text-taupe-600 mb-4">a.n. Yudi Apriatna</p>
+          <button onclick="copyText('0383088027', this)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-taupe-800 text-paper px-5 py-2.5 rounded-full text-xs font-medium active:scale-95 hover:bg-taupe-900 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin No. Rekening
+          </button>
+        </div>
+
+        <div class="glass-rustic rounded-3xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-taupe-200 text-taupe-900 flex items-center justify-center mx-auto mb-2.5">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+          </div>
+          <p class="text-[11px] uppercase tracking-widest text-taupe-600 mb-1">Kirim Kado Fisik</p>
+          <p class="text-sm font-semibold text-taupe-900 mb-1">Penerima: Syifa Nurwaladiyah / Yudi Apriatna</p>
+          <p id="giftAddress" class="text-xs text-taupe-600 leading-relaxed mb-4">
+            Jln. Goalpara, Kp. Cibeureum Legok RT01 RW05 Desa Sukaraja Kec. Sukaraja Kab. Sukabumi
+          </p>
+          <button onclick="copyText(document.getElementById('giftAddress').innerText.trim(), this)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-taupe-800 text-paper px-5 py-2.5 rounded-full text-xs font-medium active:scale-95 hover:bg-taupe-900 transition">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Salin Alamat Kado
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ucapan" class="py-14 px-5 wood-section-soft">
+      <div class="max-w-md mx-auto">
+        <div class="text-center mb-6" data-aos="fade-up">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-taupe-900 mb-1.5">Konfirmasi &amp; Ucapan</h2>
+          <p class="text-xs sm:text-sm text-taupe-600">Konfirmasi kehadiran dan kirimkan doa untuk Syifa &amp; Yudi</p>
+        </div>
+
+        <form onsubmit="submitWish(event)" class="glass-rustic rounded-3xl p-5 sm:p-6 shadow-sm" data-aos="fade-up">
+          <div class="mb-3.5">
+            <label class="block text-xs font-medium text-taupe-800 mb-1">Nama Anda</label>
+            <input type="text" id="wishName" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-white border border-taupe-200 text-sm focus:outline-none focus:border-taupe-800">
+          </div>
+          <div class="mb-3.5">
+            <label class="block text-xs font-medium text-taupe-800 mb-1">Konfirmasi Kehadiran</label>
+            <select id="wishStatus" class="w-full px-4 py-3 rounded-xl bg-white border border-taupe-200 text-sm focus:outline-none focus:border-taupe-800">
+              <option value="Hadir">InsyaAllah Hadir</option>
+              <option value="Tidak Hadir">Maaf, Berhalangan Hadir</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-medium text-taupe-800 mb-1">Ucapan &amp; Doa</label>
+            <textarea id="wishMessage" rows="3" required placeholder="Tulis ucapan selamat..." class="w-full px-4 py-3 rounded-xl bg-white border border-taupe-200 text-sm focus:outline-none focus:border-taupe-800"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-taupe-800 text-paper py-3.5 rounded-xl text-sm font-medium active:scale-[0.99] hover:bg-taupe-900 transition">
+            Kirim Konfirmasi &amp; Ucapan
+          </button>
+          <p id="wishFeedback" class="hidden mt-3 text-center text-xs font-medium text-taupe-900 bg-taupe-200/80 rounded-xl py-2.5 px-3"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Ending Thank You Banner -->
+    <section id="closing" style="background-image: url('./closing-couple.jpg');" class="relative min-h-[75vh] sm:min-h-[85vh] flex flex-col items-center justify-center text-center px-5 py-16 bg-cover bg-center bg-no-repeat bg-[#6E352C] text-paper overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/45 to-black/65"></div>
+
+      <div data-aos="fade-up" class="relative z-10 w-full max-w-xl mx-auto">
+        <p class="uppercase tracking-[0.35em] text-[11px] sm:text-xs font-medium text-paper/90 mb-3">
+          THANK YOU
+        </p>
+        <h2 class="font-script text-6xl sm:text-7xl md:text-8xl text-paper leading-none drop-shadow-md mb-4">
+          Syifa &amp; Yudi
+        </h2>
+        <p class="font-serif text-sm sm:text-base text-paper/95 max-w-md mx-auto leading-relaxed mb-5 drop-shadow">
+          Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.
+        </p>
+        <p class="font-serif text-xs sm:text-sm font-semibold tracking-[0.18em] text-paper/90">
+          27 • Desember • 2026
+        </p>
+      </div>
+    </section>
+
+    <footer class="pt-8 pb-28 px-5 text-center bg-taupe-900 text-taupe-200 text-xs">
+      <p class="font-script text-3xl text-paper mb-1">Syifa &amp; Yudi</p>
+      <p class="mb-4">Minggu, 27 Desember 2026 • Sukaraja, Kab. Sukabumi</p>
+      <div class="pt-3 border-t border-taupe-800 max-w-xs mx-auto text-[11px] text-taupe-400">
+        <p class="mb-2">Developed by <span class="text-paper font-medium">miCode</span></p>
+        <div class="flex items-center justify-center text-taupe-200">
+          <a href="https://github.com/meezzuutics" target="_blank" rel="noopener noreferrer" aria-label="GitHub meezzuutics" class="inline-flex items-center gap-1.5 hover:text-paper underline underline-offset-4 transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Popup Konfirmasi Kehadiran & Ucapan -->
+  <div id="wishPopup" role="dialog" aria-modal="true" aria-labelledby="wishPopupTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-taupe-900/60 backdrop-blur-xs transition-opacity duration-200">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm rounded-3xl bg-paper border border-taupe-800/20 p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-taupe-200 text-taupe-900 flex items-center justify-center mx-auto mb-3">
+        <i id="wishPopupIcon" data-lucide="heart" class="w-6 h-6"></i>
+      </div>
+      <p id="wishPopupBadge" class="uppercase tracking-[0.22em] text-[10px] font-semibold text-taupe-600 mb-1">
+        Terima Kasih
+      </p>
+      <h3 id="wishPopupTitle" class="font-serif text-2xl font-bold text-taupe-900 mb-2">
+        Hatur Nuhun
+      </h3>
+      <p id="wishPopupDesc" class="text-xs sm:text-sm text-taupe-600 leading-relaxed mb-5">
+        Konfirmasi dan ucapan Anda sudah tercatat.
+      </p>
+      <button id="wishPopupBtn" type="button" onclick="closeWishPopup()" class="w-full bg-taupe-900 text-paper py-3 rounded-full text-xs sm:text-sm font-semibold active:scale-95 hover:bg-taupe-800 transition">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
